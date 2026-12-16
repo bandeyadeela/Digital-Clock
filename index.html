@@ -1,0 +1,77 @@
+
+
+<!-- DIGITAL CLOCK -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TITLE OF WEBSITE -->
+  <title>Digital Clock</title>
+
+  <!-- I HAVE DONE INTERNAL CSS IN IT -->
+  <style>
+
+    /* CSS OF BODY  */
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: monospace;
+      font-size: 3em;
+    }
+
+    /* CSS OF H1 */
+    h1 {
+      margin-bottom: 20px;
+      font-size: 0.7em;
+      letter-spacing: 3px;
+    }
+
+    /* CSS OF CLOCK ELEMENT WHICH IS ID THAT WHY I WRITE IT #clock INSTEAD OF clock  */
+    #clock {
+      letter-spacing: 5px;
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- HEADING 1 -->
+  <h1>Digital Clock</h1>
+
+
+
+  <!-- ELEMENT WHICH HAVE ID = CLOCK WHICH I HAVE TO USE IN CLOCK  -->
+  <div id="clock"></div>
+
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+
+
+</body>
+</html>
